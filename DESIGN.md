@@ -120,6 +120,26 @@ motion:
     duration: 3400ms
     delay: 0ms
     timingFunction: ease-in-out
+  candy-sway:
+    duration: 5600ms
+    delay: 0ms
+    timingFunction: ease-in-out
+  honey-sway:
+    duration: 6400ms
+    delay: 0ms
+    timingFunction: ease-in-out
+  gem-glint:
+    duration: 4800ms
+    delay: 0ms
+    timingFunction: ease-in-out
+  bubble-float:
+    duration: 4600ms
+    delay: 0ms
+    timingFunction: ease-in-out
+  parallax:
+    duration: 280ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.22, 0.61, 0.36, 1)
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -260,7 +280,7 @@ components:
 
 ## Overview
 
-**Tangguo Candy Studio** turns a personal blog into a warm little studio: cream-paper ground, a hero anchored by a hand-drawn candy planet and a single rounded gradient mark, then content carried by real screenshots, pastel note cards and colored game tiles. The previous cold-blue news portal felt both empty and impersonal; this direction uses one big playful gesture per screen (the hero illustration and oversized wordmark) and lets rounded surfaces and honest content do the rest.
+**Tangguo Candy Studio** turns a personal blog into a warm little studio: cream-paper ground, a hero anchored by a glossy soft-vinyl candy planet and a single rounded gradient mark, then content carried by real screenshots, pastel note cards and colored game tiles. The previous cold-blue news portal felt both empty and impersonal; this direction uses one big playful gesture per screen (the hero illustration and oversized wordmark) and lets rounded surfaces and honest content do the rest.
 
 The direction fits the name **Tangguo (糖果)** and the site's actual voice: short, plain-spoken, a little playful. It is not a generic SaaS landing page: no purple-blue neon, no glass panels everywhere, no fabricated metrics. Light is primary; a deep warm-plum dark theme is a first-class peer, not an afterthought.
 
@@ -293,7 +313,7 @@ The direction fits the name **Tangguo (糖果)** and the site's actual voice: sh
 
 ## Elevation & Depth
 
-Layered but gentle: page paper → pastel group panels → white tiles/cards. Elevation is a tinted diffusion shadow (no hard black), e.g. project card `0 1px 2px rgba(82,43,20,.04), 0 16px 36px -22px rgba(120,62,28,.28)`; hover deepens and lifts 5px. Dark theme swaps to black diffusion. The hero illustration is the only element with an expressive drop-shadow.
+Layered but gentle: page paper → pastel group panels → white tiles/cards. Elevation is a tinted diffusion shadow (no hard black), e.g. project card `0 1px 2px rgba(82,43,20,.04), 0 16px 36px -22px rgba(120,62,28,.28)`; hover deepens and lifts 5px. Dark theme swaps to black diffusion. The hero illustration is the only element with an expressive drop-shadow: the planet/ring carries a warm 26px diffusion, floating candies a smaller 10px one, and a breathing peach glow sits behind the transparent cutout.
 
 ## Shapes
 
@@ -302,8 +322,9 @@ Rounded is the brand: logo tile 29/96 corner ratio; buttons and chips fully pill
 ## Motion & Micro-interaction
 
 - Hover feedback uses `220ms cubic-bezier(.22,.61,.36,1)` and only on meaningful affordances: buttons rise 2px, pills/cards rise 3–5px with a slightly deeper shadow, arrows slide 2–4px.
-- The hero candy planet floats ±9px over a 7s ease-in-out loop; three sparkles twinkle on 3.4s offsets, and the whale tail / candies stay static. Ambient motion is decorative only.
-- Theme toggle is instant via `data-theme` with tri-state (auto/light/dark) cycling. `prefers-reduced-motion: reduce` removes all animation, transitions and smooth scrolling, and unrotates note cards.
+- The hero illustration is a Qwen-Image soft-vinyl candy planet, matted into independent transparent layers: planet + ring bob ±10px and tilt ±0.7° over 7s; strawberry candy sways over 5.6s, honey cube over 6.4s, gold gem glints over 4.8s, mint bubble rises over 4.6s; seven sparkles twinkle and breathe between 0.8× and 1.12× on staggered 3.4s phases. Ambient motion is decorative only and stays small enough that text never competes with it.
+- On fine-pointer devices, moving the pointer over the hero adds a tiny depth parallax (planet about ±1px, foreground candies and far stars up to ±7px) using the individual CSS `translate` property so keyframe `transform` is never interrupted; leaving the art eases everything home in 280ms. Touch and `hover: none` devices skip it.
+- Theme toggle is instant via `data-theme` with tri-state (auto/light/dark) cycling. `prefers-reduced-motion: reduce` removes all animation, transitions and smooth scrolling, disables pointer parallax in JS, and unrotates note cards.
 
 ## Voice & Content Strategy
 
@@ -323,7 +344,7 @@ Rounded is the brand: logo tile 29/96 corner ratio; buttons and chips fully pill
 
 ## Do's and Don'ts
 
-- **Do** keep the candy planet and logo as the only large gradient/graphics moment; everything else stays flat paper + white cards.
+- **Do** keep the candy planet and logo as the only large gradient/graphics moment; everything else stays flat paper + white cards. The hero art lives in `media/hero/` as pre-matted WebP sprites; keep the warm apricot → tangerine → coral-berry palette and rounded toy finish when refreshing it.
 - **Do** show real product screenshots in dark frames and ensure small warm-palette text passes WCAG AA on both themes.
 - **Do** leave breathing room between sections and remove secondary explanatory filler before adding it.
 - **Don't** reintroduce news-portal shells (ticker, weather, heatmap, counters, search, tabbed news, platform share rows) or fake social proof.
