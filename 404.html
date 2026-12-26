@@ -3,28 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>页面没找到 · Tangguo的Blog</title>
+<title>这块糖滚丢了 · Tangguo的Blog</title>
 <meta name="robots" content="noindex,follow">
-<link rel="icon" href="/media/logo.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/media/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var s=localStorage.getItem('oc-theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var t=(s==='dark'||s==='light')?s:d;document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme='light';}catch(e){}})();</script>
 <style>
-:root{color-scheme:light dark;--fg:#1d1d1f;--mut:#6b6b70;--bg:#fff;--blue:#0071e3;--fill:rgba(0,0,0,.05)}
-@media (prefers-color-scheme:dark){:root{--fg:#f5f5f7;--mut:#a1a1a6;--bg:#000;--blue:#0a84ff;--fill:rgba(255,255,255,.09)}}
+:root{--paper:#FFF8F0;--ink:#2B1C16;--ink-2:#684F44;--ink-3:#775E53;--line:rgba(80,40,20,.12);--peach:#FFEADB;--deep:#B4431D;--btn:#C2410C;--glow-a:rgba(255,173,102,.34);--glow-b:rgba(255,123,150,.16);--shadow:0 1px 2px rgba(82,43,20,.04),0 24px 54px -30px rgba(120,62,28,.4);--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro SC","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+:root[data-theme="dark"]{--paper:#161015;--ink:#FFF2E8;--ink-2:#D8C1B4;--ink-3:#AD9488;--line:rgba(255,224,198,.14);--peach:rgba(255,138,92,.16);--deep:#FFA27C;--btn:#FF8E63;--glow-a:rgba(255,128,76,.16);--glow-b:rgba(255,110,150,.10);--shadow:0 1px 2px rgba(0,0,0,.25),0 28px 56px -30px rgba(0,0,0,.8)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 22px}
-main{text-align:center;max-width:520px}
-.code{font-size:64px;font-weight:600;letter-spacing:-.02em;color:var(--blue)}
-h1{font-size:24px;margin:10px 0 8px}
-p{color:var(--mut);font-size:15px;margin-bottom:26px}
-a.btn{display:inline-block;padding:12px 22px;border-radius:980px;background:var(--blue);color:#fff;text-decoration:none;font-size:15px;margin:0 4px}
-a.btn.ghost{background:var(--fill);color:var(--fg)}
+html{color-scheme:light}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 22px;font-family:var(--sans);color:var(--ink);background-color:var(--paper);background-image:radial-gradient(800px 540px at 88% 2%,var(--glow-a),transparent 65%),radial-gradient(700px 520px at 4% 100%,var(--glow-b),transparent 65%);background-repeat:no-repeat;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.box{width:100%;max-width:620px;text-align:center;padding:46px 34px 42px;border-radius:40px;background:color-mix(in srgb,var(--paper) 55%,var(--card,#fff));border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+:root[data-theme="dark"] .box{background:#241920}
+:root[data-theme="light"] .box{background:#FFFFFF}
+.logo{width:64px;height:64px;margin:0 auto 4px;border-radius:19px;filter:drop-shadow(0 10px 16px rgba(180,67,29,.25));animation:bob 4.5s ease-in-out infinite}
+.code{font-size:clamp(6rem,24vw,9.4rem);line-height:1;font-weight:900;letter-spacing:-.07em;background:linear-gradient(120deg,#FFB443,#FF7A4D 45%,#E94579);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:8px 10px 2px}
+h1{margin-top:6px;font-size:clamp(1.55rem,4.4vw,2.05rem);font-weight:850;letter-spacing:-.03em}
+p{margin:14px auto 0;max-width:27em;font-size:1.02rem;line-height:1.85;color:var(--ink-2)}
+.actions{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:750;transition:transform .22s cubic-bezier(.22,.61,.36,1),box-shadow .22s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{color:#fff;background:var(--btn);box-shadow:0 10px 22px -10px rgba(194,65,12,.65)}
+.btn-main:hover{box-shadow:0 14px 26px -10px rgba(194,65,12,.7)}
+:root[data-theme="dark"] .btn-main{color:#2B130A}
+.btn-soft{color:var(--deep);background:var(--peach)}
+.btn-line{color:var(--ink-2);border:1px solid var(--line);background:transparent}
+.btn-line:hover{color:var(--ink)}
+.foot{margin-top:24px;font-size:12.5px;color:var(--ink-3);letter-spacing:.02em}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}.btn{transition:none}}
+@media (max-width:480px){.box{padding:34px 20px 32px;border-radius:30px}.actions{gap:8px}.btn{padding:0 19px;min-height:44px}}
 </style>
 </head>
 <body>
-<main>
-<div class="code">404</div>
-<h1>这页好像不在了</h1>
-<p>链接可能过期，或者文章被删掉了。</p>
-<a class="btn" href="/">回首页</a><a class="btn ghost" href="/search.html">搜一下</a>
+<main class="box">
+  <img class="logo" src="/media/logo.svg" alt="Tangguo 的糖果 T Logo" width="64" height="64">
+  <div class="code" aria-hidden="true">404</div>
+  <h1>这块糖滚丢了…</h1>
+  <p>这个地址没有页面。可能是链接写错了一个字，或者它已经搬到别的糖罐里去了。</p>
+  <div class="actions">
+    <a class="btn btn-main" href="/">回首页</a>
+    <a class="btn btn-soft" href="/p/">全部小记</a>
+    <a class="btn btn-line" href="/#games">去摸会儿鱼</a>
+  </div>
 </main>
+<p class="foot">Tangguo的Blog · 页面没找到（404）</p>
 </body>
 </html>

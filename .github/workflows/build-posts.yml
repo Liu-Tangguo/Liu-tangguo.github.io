@@ -1,4 +1,4 @@
-name: Build Posts JSON
+name: Build Blog
 
 on:
   push:
@@ -7,18 +7,15 @@ on:
     paths:
       - "content/**"
       - "media/**"
-      - ".github/workflows/build-posts.yml"
-      - ".github/scripts/**"
-      - "index.html"
-      - "post.html"
-      - "search.html"
-      - "404.html"
+      - "links.json"
+      - "games.json"
       - "assets/**"
+      - "index.html"
+      - "404.html"
       - "robots.txt"
       - ".pages.yml"
-
-  schedule:
-    - cron: "0 */3 * * *"
+      - ".github/workflows/build-posts.yml"
+      - ".github/scripts/**"
 
   workflow_dispatch:
 
@@ -26,53 +23,33 @@ permissions:
   contents: write
 
 concurrency:
-  group: build-posts
+  group: build-blog
   cancel-in-progress: false
 
 jobs:
-  build-posts:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-
       - name: Build data JSON
         run: python3 .github/scripts/build-data.py
 
-
-      - name: Build static article pages
+      - name: Build static pages
         run: python3 .github/scripts/build-pages.py
 
-
-      - name: Fetch visit stats from Cloudflare
-        env:
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-        run: python3 .github/scripts/fetch-visits.py
-
-
-      - name: Commit generated JSON
+      - name: Commit generated files
         run: |
-
           git config user.name "github-actions[bot]"
-
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add posts.json notices.json updates.json projects.json site.json contributions.json visits.json sitemap.xml p index.html
-
+          git add posts.json projects.json site.json sitemap.xml p index.html
           if git diff --cached --quiet; then
-
-            echo "No changes to generated JSON"
-
+            echo "No changes to generated files"
           else
-
-            git commit -m "build: update generated JSON"
-
+            git commit -m "build: update generated pages"
             git push
-
           fi

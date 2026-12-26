@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Tangguo">
+  <defs>
+    <linearGradient id="fv-candy" x1="4" y1="2" x2="28" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB443"/>
+      <stop offset=".5" stop-color="#FF7A4D"/>
+      <stop offset="1" stop-color="#EE4A78"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="10" fill="url(#fv-candy)"/>
+  <path d="M8.4 13.2C11.4 10.4 18.4 9.4 23.4 11.6" fill="none" stroke="#FFF8EE" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M16.8 12.4C15.4 16.4 15.2 20 16.2 24.2" fill="none" stroke="#FFF8EE" stroke-width="4.6" stroke-linecap="round"/>
+</svg>

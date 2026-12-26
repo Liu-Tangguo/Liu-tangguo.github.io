@@ -6,14 +6,8 @@ media:
     - image
 
 content:
-  - name: homepage
-    label: 首页
-    type: file
-    path: index.html
-    format: code
-
   - name: posts
-    label: 文章
+    label: 小记
     type: collection
     path: content/posts
     format: yaml-frontmatter
@@ -33,16 +27,16 @@ content:
         required: true
 
       - name: category
-        label: 分类
+        label: 分类（随笔 / 项目 / 站务）
         type: string
 
-      - name: cover
-        label: 封面图
-        type: image
-
       - name: summary
-        label: 摘要（可选，用于分享卡片和 SEO 描述；留空自动截正文）
+        label: 一句摘要（首页便签和分享描述会用到）
         type: text
+
+      - name: cover
+        label: 封面图（可选，只影响分享卡片）
+        type: image
 
       - name: body
         label: 正文
@@ -62,72 +56,71 @@ content:
         sort: date
         order: desc
 
-  - name: notices
-    label: 通知公告
+  - name: projects
+    label: 项目
     type: collection
-    path: content/notices
+    path: content/projects
     format: yaml-frontmatter
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
     exclude:
       - README.md
 
     fields:
-      - name: kind
-        label: 类型（公告 / 通知 / 提示）
-        type: string
-
-      - name: title
-        label: 标题
+      - name: name
+        label: 项目名称
         type: string
         required: true
 
-      - name: date
-        label: 日期
-        type: date
+      - name: summary
+        label: 一句话说明
+        type: text
         required: true
 
-      - name: body
-        label: 说明
-        type: rich-text
-        options:
-          format: markdown
+      - name: status
+        label: 状态（已上线 / 已开源 / 本机自用 / 已归档）
+        type: string
+
+      - name: tone
+        label: 配色主题（orange / mint / honey / berry / sky / cocoa）
+        type: string
+
+      - name: order
+        label: 首页排序（小的在前）
+        type: number
+
+      - name: cover
+        label: 封面截图（有封面 = 大卡片；留空 = 小卡片）
+        type: image
+
+      - name: coverAlt
+        label: 封面图的文字说明
+        type: string
+
+      - name: icon
+        label: 小卡片图标（palette / whale）
+        type: string
+
+      - name: link
+        label: 在线体验链接（可选）
+        type: string
+
+      - name: linkLabel
+        label: 主按钮文字（默认「去看看」）
+        type: string
+
+      - name: repo
+        label: 源码仓库链接（可选）
+        type: string
 
     view:
-      primary: title
+      primary: name
       fields:
-        - kind
-        - date
+        - name
+        - status
+        - order
       default:
-        sort: date
-        order: desc
-
-  - name: updates
-    label: 最新动态
-    type: collection
-    path: content/updates
-    format: yaml-frontmatter
-    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
-    exclude:
-      - README.md
-
-    fields:
-      - name: date
-        label: 日期
-        type: date
-        required: true
-
-      - name: text
-        label: 一句话动态
-        type: string
-        required: true
-
-    view:
-      primary: text
-      fields:
-        - date
-      default:
-        sort: date
-        order: desc
+        sort: order
+        order: asc
 
   - name: site
     label: 站点设置
@@ -136,14 +129,6 @@ content:
     format: yaml-frontmatter
 
     fields:
-      - name: githubUser
-        label: GitHub 用户名（用于活跃热力图）
-        type: string
-
-      - name: cfToken
-        label: Cloudflare 统计令牌（留空 = 不统计访客）
-        type: string
-
       - name: aboutHeading
         label: 「关于本站」里的标题
         type: string
@@ -159,44 +144,14 @@ content:
       fields:
         - aboutHeading
 
-  - name: projects
-    label: 项目记录
-    type: collection
-    path: content/projects
-    format: yaml-frontmatter
-    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
-    exclude:
-      - README.md
+  - name: games
+    label: 摸鱼导航（games.json）
+    type: file
+    path: games.json
+    format: code
 
-    fields:
-      - name: name
-        label: 项目名称
-        type: string
-        required: true
-
-      - name: status
-        label: 当前状态
-        type: string
-
-      - name: stack
-        label: 技术栈
-        type: string
-
-      - name: updated
-        label: 最近更新（填 auto 则自动跟随本站更新日期）
-        type: string
-
-      - name: link
-        label: 链接
-        type: string
-
-    view:
-      primary: name
-      fields:
-        - status
-        - stack
-        - updated
-      default:
-        sort: updated
-        order: desc
-
+  - name: links
+    label: 快捷入口（links.json）
+    type: file
+    path: links.json
+    format: code
