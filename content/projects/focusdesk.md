@@ -8,6 +8,6 @@ link: https://liu-tangguo.github.io/FocusDesk/
 linkLabel: 在线体验
 repo: https://github.com/Liu-Tangguo/FocusDesk
 tone: orange
-order: 1
+order: 2
 ---
 一个给平板用的专注工作台：番茄钟、待办和时间块都在一页里，打开就能用。

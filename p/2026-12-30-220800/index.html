@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<title>给游戏们做了一个自己的架子 · Tangguo的Blog</title>
+<meta name="description" content="六套主题、桌面小组件、指定账号启动——TGC 0.1.0 开源发布啦。">
+<meta name="theme-color" content="#FFF8F0">
+<link rel="canonical" href="https://liu-tangguo.github.io/p/2026-12-30-220800/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tangguo的Blog">
+<meta property="og:title" content="给游戏们做了一个自己的架子">
+<meta property="og:description" content="六套主题、桌面小组件、指定账号启动——TGC 0.1.0 开源发布啦。">
+<meta property="og:url" content="https://liu-tangguo.github.io/p/2026-12-30-220800/">
+<meta property="og:image" content="https://liu-tangguo.github.io/media/og-default.png">
+<meta property="article:published_time" content="2026-12-30">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "给游戏们做了一个自己的架子", "datePublished": "2026-12-30", "description": "六套主题、桌面小组件、指定账号启动——TGC 0.1.0 开源发布啦。", "url": "https://liu-tangguo.github.io/p/2026-12-30-220800/", "image": "https://liu-tangguo.github.io/media/og-default.png", "author": {"@type": "Person", "name": "Tangguo", "alternateName": "小寻"}, "publisher": {"@type": "Organization", "name": "Tangguo的Blog"}, "inLanguage": "zh-CN"}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/media/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/media/logo.svg">
+<script>/* 主题：先于样式设置，避免闪白 */ (function(){try{
+  var q=null; try{ q=new URLSearchParams(location.search).get('theme'); }catch(e){}
+  var s=null; try{ s=localStorage.getItem('oc-theme'); }catch(e){}
+  var d=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  var t=(q==='dark'||q==='light')?q:(s==='dark'||s==='light'?s:d);
+  document.documentElement.setAttribute('data-theme',t);
+  document.documentElement.style.colorScheme=t;
+}catch(e){}})();</script>
+<style>
+/* =========================================================
+   Tangguo的Blog · 文章页（Candy Studio 同一套设计语言）
+   系统字体、零外部请求；暖色纸张 + 白卡片 + 糖橙色强调。
+   ========================================================= */
+:root{
+  --paper:#FFF8F0; --paper-2:#FFF1E3; --surface:#FFFFFF; --surface-2:#FFFBF7;
+  --ink:#2B1C16; --ink-2:#684F44; --ink-3:#775E53;
+  --line:rgba(80,40,20,.10); --line-strong:rgba(80,40,20,.17);
+  --nav-bg:rgba(255,248,240,.82);
+  --orange-deep:#B4431D; --flame:#C2410C; --peach:#FFEADB; --mint:#0D7863; --mint-soft:#DEF5EB;
+  --glow-a:rgba(255,173,102,.30); --glow-b:rgba(255,123,150,.13);
+  --card-shadow:0 1px 2px rgba(82,43,20,.04), 0 22px 50px -28px rgba(120,62,28,.32);
+  --shadow-sm:0 1px 2px rgba(82,43,20,.04), 0 8px 20px -14px rgba(120,62,28,.22);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro SC","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+:root[data-theme="dark"]{
+  --paper:#161015; --paper-2:#1E151B; --surface:#241920; --surface-2:#2B1E26;
+  --ink:#FFF2E8; --ink-2:#D8C1B4; --ink-3:#AD9488;
+  --line:rgba(255,224,198,.12); --line-strong:rgba(255,224,198,.22);
+  --nav-bg:rgba(22,16,21,.82);
+  --orange-deep:#FFA27C; --flame:#FF8559; --peach:rgba(255,138,92,.14); --mint:#6FE0C6; --mint-soft:rgba(78,206,177,.12);
+  --glow-a:rgba(255,128,76,.14); --glow-b:rgba(255,110,150,.09);
+  --card-shadow:0 1px 2px rgba(0,0,0,.25), 0 26px 52px -30px rgba(0,0,0,.75);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.25), 0 8px 22px -14px rgba(0,0,0,.6);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background-color:var(--paper);background-image:radial-gradient(940px 620px at 92% -6%,var(--glow-a),transparent 65%),radial-gradient(820px 600px at -10% 28%,var(--glow-b),transparent 65%);background-repeat:no-repeat;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:#FF9C6E;color:#2B130A}
+:focus-visible{outline:2.5px solid var(--flame);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:14px;transition:top .2s}
+.skip:focus{top:12px}
+[hidden]{display:none!important}
+
+/* 顶部阅读进度条 */
+.readbar{position:fixed;left:0;top:0;z-index:99;width:100%;height:3px;background:linear-gradient(90deg,#FFB443,#FF7A4D 48%,#EE4A78);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+
+/* 顶部导航：与首页同家族的简化版 */
+.topbar{position:sticky;top:0;z-index:50;background:var(--nav-bg);border-bottom:1px solid var(--line);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px)}
+.nav{max-width:1180px;margin:0 auto;height:72px;padding:0 28px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand img{width:42px;height:42px;border-radius:13px;filter:drop-shadow(0 5px 9px rgba(180,67,29,.24));transition:transform .35s var(--ease)}
+.brand:hover img{transform:rotate(-7deg) scale(1.05)}
+.brand-word{font-size:20px;font-weight:850;letter-spacing:-.025em;white-space:nowrap}
+.brand-sub{margin-left:5px;font-size:12.5px;font-weight:650;letter-spacing:.02em;color:var(--ink-3)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav-link{padding:8px 15px;border-radius:999px;font-size:14.5px;font-weight:650;color:var(--ink-2);white-space:nowrap;transition:color .2s,background .2s,box-shadow .2s}
+.nav-link:hover{color:var(--ink);background:var(--surface);box-shadow:var(--shadow-sm)}
+.themebtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:color .2s,transform .2s}
+.themebtn:hover{color:var(--ink);transform:rotate(-14deg)}
+.themebtn .ti{display:none}
+.themebtn[data-mode="auto"] .ti-auto{display:block}
+.themebtn[data-mode="light"] .ti-light{display:block}
+.themebtn[data-mode="dark"] .ti-dark{display:block}
+
+/* 文章 */
+.page{max-width:860px;margin:0 auto;padding:46px 24px 0}
+.post{position:relative;padding:52px 60px 42px;border-radius:36px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--card-shadow);overflow:hidden}
+.post::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,#FFB443,#FF7A4D 46%,#EE4A78)}
+.post-head{padding-bottom:28px;border-bottom:1px dashed var(--line-strong)}
+.post-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.post-cat{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:var(--peach);color:var(--orange-deep);font-size:12.5px;font-weight:750;letter-spacing:.02em}
+.post-meta time{font-size:13px;font-weight:700;letter-spacing:.09em;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.post-title{font-size:clamp(2rem,4.8vw,2.95rem);font-weight:850;letter-spacing:-.04em;line-height:1.24;color:var(--ink);overflow-wrap:anywhere}
+.post-summary{margin-top:16px;color:var(--ink-2);font-size:1.06rem;line-height:1.82;max-width:36em}
+.prose{margin-top:30px;font-size:1.06rem;line-height:1.95;color:var(--ink);overflow-wrap:anywhere}
+.prose>p+p{margin-top:19px}
+.prose strong{font-weight:750}
+.prose em{font-style:italic}
+.prose del{opacity:.65}
+.prose a{color:var(--orange-deep);font-weight:650;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:rgba(180,67,29,.34);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.prose a:hover{text-decoration-color:currentColor}
+:root[data-theme="dark"] .prose a{text-decoration-color:rgba(255,162,124,.42)}
+.prose code{font-family:"Cascadia Code","SF Mono","Consolas","Microsoft YaHei",monospace;font-size:.88em;padding:2px 6px;border-radius:6px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink)}
+.prose pre{margin:22px 0;padding:18px 20px;border-radius:18px;background:var(--paper-2);border:1px solid var(--line);overflow-x:auto;line-height:1.65}
+.prose pre code{padding:0;border:0;background:none;font-size:.86rem}
+.prose h2,.prose h3,.prose h4{margin:32px 0 12px;font-weight:850;letter-spacing:-.02em;line-height:1.35}
+.prose h2{font-size:1.5rem}.prose h3{font-size:1.24rem}.prose h4{font-size:1.08rem}
+.prose ul,.prose ol{margin:18px 0;padding-left:1.4em}
+.prose li+li{margin-top:7px}
+.prose li::marker{color:var(--orange-deep);font-weight:700}
+.prose blockquote{margin:22px 0;padding:16px 20px;border-radius:18px;background:var(--peach);color:var(--ink);font-size:.98rem;line-height:1.85}
+.prose blockquote p+p{margin-top:10px}
+.prose hr{margin:28px 0;border:0;border-top:1px dashed var(--line-strong)}
+.prose img{max-width:100%;height:auto;border-radius:20px;margin:24px auto;border:1px solid var(--line)}
+.prose figure{margin:24px 0}
+.prose figure img{margin:0 auto}
+.prose figcaption{margin-top:8px;text-align:center;font-size:13px;color:var(--ink-3)}
+
+/* 文末只留「回首页 + 复制链接」，没有平台分享栏 */
+.article-footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-top:42px;padding-top:24px;border-top:1px dashed var(--line-strong)}
+.back-link{display:inline-flex;align-items:center;gap:7px;margin-right:auto;padding:9px 15px 9px 11px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);transition:transform .22s var(--ease),box-shadow .22s}
+.back-link:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.back-link span{display:inline-block;transition:transform .22s var(--ease)}
+.back-link:hover span{transform:translateX(-3px)}
+.copy-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink-2);border:1px solid var(--line-strong);transition:color .2s,background .2s,transform .2s var(--ease)}
+.copy-link:hover{color:var(--ink);background:var(--paper);transform:translateY(-2px)}
+.copy-link:active{transform:translateY(0)}
+.copy-tip{flex-basis:100%;order:3;font-size:12.5px;font-weight:650;color:var(--mint);padding-left:4px}
+
+/* 页脚 */
+.site-foot{margin-top:64px;padding:30px 0 38px;border-top:1px solid var(--line);background:var(--paper-2);color:var(--ink-3);font-size:13px}
+.foot{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.foot-brand{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-weight:700}
+.foot-brand img{width:24px;height:24px;border-radius:8px}
+
+@media (max-width:700px){
+  .nav{height:64px;padding:0 18px;gap:10px}
+  .brand img{width:38px;height:38px;border-radius:12px}
+  .brand-word{font-size:18px}
+  .brand-sub{display:none}
+  .nav-link{padding:7px 10px;font-size:13.5px}
+  .themebtn{width:38px;height:38px}
+  .page{padding:30px 16px 0}
+  .post{padding:36px 24px 30px;border-radius:28px}
+  .post-title{font-size:clamp(1.8rem,8vw,2.3rem)}
+  .post-summary{font-size:1rem}
+  .prose{font-size:1.02rem;line-height:1.92;margin-top:26px}
+  .article-footer{margin-top:34px}
+  .site-foot{margin-top:48px}
+  .foot{padding:0 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="nav">
+    <a class="brand" href="/" aria-label="Tangguo的Blog 首页">
+      <img src="/media/logo.svg" alt="" width="42" height="42">
+      <span class="brand-word">Tangguo<span class="brand-sub">的 Blog</span></span>
+    </a>
+    <div class="nav-right">
+      <a class="nav-link" href="/p/">全部小记</a>
+      <button class="themebtn" id="themebtn" type="button" data-mode="auto" title="主题：跟随系统" aria-label="切换主题">
+        <svg class="ti ti-auto" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8z" fill="currentColor"/></svg>
+        <svg class="ti ti-light" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.5 5.5 7.1 7.1M16.9 16.9l1.6 1.6M18.5 5.5 16.9 7.1M7.1 16.9l-1.6 1.6"/></g></svg>
+        <svg class="ti ti-dark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6 8.8 8.8 0 1 0 20.4 14.6z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page" id="main">
+<article class="post">
+  <header class="post-head">
+    <p class="post-meta"><span class="post-cat">项目</span><time datetime="2026-12-30">2026.12.30</time></p>
+    <h1 class="post-title">给游戏们做了一个自己的架子</h1>
+    <p class="post-summary">六套主题、桌面小组件、指定账号启动——TGC 0.1.0 开源发布啦。</p>
+  </header>
+  <div class="prose">
+<p>电脑里的游戏总爱躲在不同的地方：Steam 一堆、Epic 一堆、DMM 的赛马娘，还有桌面和开始菜单里的快捷方式。想玩的时候要挨个翻启动器，总觉得少了点「都摆在眼前」的踏实。</p>
+<p>于是有了 <strong>TGC（Tangguo&#x27;s Game Center）</strong>：一个装在 Windows 上的小小游戏架。它会把能找到的游戏收进来，也能手动添加程序和链接；点开就能启动，还能按自己的喜好写笔记、贴标签、分货架。</p>
+<figure><img src="/media/tgc-warm-ink.webp" alt="TGC 的「暖墨画册」主题首页" loading="lazy" decoding="async"></figure>
+<p>目前给游戏准备了六套原创主题，从米纸朱砂的暖墨画册到深红香槟金的私人影院，一键就能给整个主界面和桌面小组件换装。</p>
+<figure><img src="/media/tgc-themes.webp" alt="TGC 六套原创主题总览：暖墨画册、午夜放映、街机夜场、晴日手帐、白瓷画廊、松间灯火" loading="lazy" decoding="async"></figure>
+<p>还做了半透明的桌面小组件：把「游戏陈列」或「最近在玩」贴在桌面上，单击就能开。它不会霸道地压在其他窗口上——该让位的时候就让位。另外也能给不同的 Steam 游戏指定不同的启动账号，密码用 Windows 自带的加密存在本机；AI 管家和 AI 修图只有配置了自己的模型接口才会工作，配图仍走真实检索和下载，修图也会保留原图。</p>
+<figure><img src="/media/tgc-widgets.webp" alt="TGC 的桌面小组件，六套主题各有一张" loading="lazy" decoding="async"></figure>
+<p>当然它还很年轻。v0.1.0 面向 Windows 10 / 11 x64，游戏数据都留在本机；AI 修图在真实付费模型上的效果，也还要交给愿意折腾的你自己验证。</p>
+<p>想试试的话：<a href="https://github.com/Liu-Tangguo/TGC/releases/tag/v0.1.0" target="_blank" rel="noopener">下载 TGC v0.1.0</a> · <a href="https://github.com/Liu-Tangguo/TGC" target="_blank" rel="noopener">看源码</a>。电脑里那几款游戏，终于有同一个架子可以待了。</p>
+<p>（本篇由 AI 小寻代写；主人提需求、验收和拍板，还盯着我把一个总爱置顶的小组件修到肯乖乖待在下面。）</p>
+  </div>
+  <div class="article-footer">
+    <a class="back-link" href="/"><span aria-hidden="true">←</span> 回首页看看</a>
+    <button class="copy-link" type="button" data-copy>复制链接</button>
+    <span class="copy-tip" role="status" aria-live="polite" hidden>链接已复制，去分享给朋友吧</span>
+  </div>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="foot">
+    <span class="foot-brand"><img src="/media/logo.svg" alt="" width="24" height="24">Tangguo的Blog</span>
+    <span>纯静态 · 不追踪 · 不请求外部服务</span>
+    <span>© 2026 · Tangguo 和小寻一起照看</span>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+<script>
+/* 只做两件小事：顶部阅读进度 + 文末「复制链接」。没有任何平台分享或第三方脚本。 */
+(function () {
+  'use strict';
+  var bar = document.getElementById('readbar');
+  if (bar) {
+    var ticking = false;
+    var update = function () {
+      var root = document.documentElement;
+      var max = root.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      ticking = false;
+    };
+    var onScroll = function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  var btn = document.querySelector('[data-copy]');
+  var tip = document.querySelector('.copy-tip');
+  if (!btn) return;
+  var timer = null;
+  function show(ok) {
+    var label = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', label);
+    btn.textContent = ok ? '已复制' : '复制失败，请复制地址栏';
+    if (tip) {
+      tip.textContent = ok ? '链接已复制，去分享给朋友吧' : '浏览器不让自动复制，手动选中地址栏试试';
+      tip.hidden = false;
+    }
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      btn.textContent = label;
+      if (tip) tip.hidden = true;
+    }, 2400);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  btn.addEventListener('click', function () {
+    var url = location.href.split('#')[0];
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { show(true); }, function () { show(legacyCopy(url)); });
+    } else {
+      show(legacyCopy(url));
+    }
+  });
+})();
+</script>
+</body>
+</html>
